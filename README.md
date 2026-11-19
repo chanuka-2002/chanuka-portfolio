@@ -1,16 +1,30 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# Chanuka Bandara
 
-Currently, two official plugins are available:
+**Full-Stack Developer | IT Undergraduate**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Welcome to my personal portfolio repository! This project showcases my journey in software development, including my technical skills, academic background, projects, and experiences beyond technology.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- JavaScript
+- Tailwind CSS
+- Framer Motion
+- React Router
+- Vite
 
-## Expanding the Oxlint configuration
+## Portfolio Sections
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- About Me
+- Education
+- Technical Skills
+- Projects
+- Beyond Technology
+- Contact
+
+## Connect With Me
+
+- **GitHub:** [chanuka-2002](https://github.com/chanuka-2002)
+- **LinkedIn:** [Chanuka Bandara](https://www.linkedin.com/in/chanuka-bandara-705465308/)
+- **Medium:** Add your profile link
