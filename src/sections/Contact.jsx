@@ -1,0 +1,109 @@
+
+import { motion } from "framer-motion";
+import {
+    Mail,
+    ArrowUpRight,
+    BookOpen,
+} from "lucide-react";
+
+import { GithubIcon, LinkedinIcon } from "../components/SocialIcons";
+
+const contacts = [
+    {
+        name: "Email",
+        description: "Get in touch via email",
+        icon: Mail,
+        href: "mailto:chanukaub2002@gmail.com",
+    },
+    {
+        name: "GitHub",
+        description: "Explore my projects and code",
+        icon: GithubIcon,
+        href: "https://github.com/chanuka-2002",
+    },
+    {
+        name: "LinkedIn",
+        description: "Connect with me professionally",
+        icon: LinkedinIcon,
+        href: "https://www.linkedin.com/in/chanuka-bandara-705465308",
+    },
+    {
+        name: "Medium",
+        description: "Read my articles and stories",
+        icon: BookOpen,
+        href: "YOUR_MEDIUM_PROFILE_URL",
+    },
+];
+
+function Contact() {
+    return (
+        <section id="contact" className="py-24 px-6 bg-[#090d16]">
+            <div className="max-w-5xl mx-auto">
+
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                >
+                    <p className="text-cyan-400 font-medium mb-3">
+                        GET IN TOUCH
+                    </p>
+
+                    <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                        Let's Connect<span className="text-cyan-400">.</span>
+                    </h2>
+
+                    <p className="text-gray-400 max-w-2xl leading-relaxed mb-12">
+                        I'm always interested in connecting with people,
+                        exploring new opportunities, and sharing ideas.
+                        Feel free to reach out through any of the platforms below.
+                    </p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {contacts.map((contact, index) => {
+                            const Icon = contact.icon;
+
+                            return (
+                                <motion.a
+                                    key={contact.name}
+                                    href={contact.href}
+                                    target={contact.name === "Email" ? undefined : "_blank"}
+                                    rel={contact.name === "Email" ? undefined : "noreferrer"}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                                    className="group flex items-center justify-between p-5 rounded-xl border border-gray-800 bg-[#111827] hover:border-cyan-400/50 transition-all duration-300"
+                                >
+                                    <div className="flex items-center gap-4">
+                                        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/5 text-cyan-400 group-hover:bg-cyan-400/10 transition">
+                                            <Icon size={22} />
+                                        </div>
+
+                                        <div>
+                                            <h3 className="font-semibold text-white mb-1">
+                                                {contact.name}
+                                            </h3>
+                                            <p className="text-sm text-gray-400">
+                                                {contact.description}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <ArrowUpRight
+                                        size={18}
+                                        className="text-gray-500 group-hover:text-cyan-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition"
+                                    />
+                                </motion.a>
+                            );
+                        })}
+                    </div>
+
+                </motion.div>
+            </div>
+        </section>
+    );
+}
+
+export default Contact;
