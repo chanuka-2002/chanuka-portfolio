@@ -59,7 +59,7 @@ function Logo() {
                     transform: "scale(1.2)",
                 }}
             />
-            <span className="text-lg font-bold text-white">
+            <span className="text-base font-bold text-white sm:text-lg">
                 Chanuka <span className="text-blue-400">Bandara</span>
             </span>
         </Link>
@@ -84,7 +84,7 @@ function Navbar() {
                 : "border-white/5 bg-[#090d16]/90"
                 }`}
         >
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
                 <Logo />
 
                 {/* Desktop navigation */}
@@ -104,7 +104,7 @@ function Navbar() {
                 {/* Social links */}
                 <div className="hidden items-center gap-2 lg:flex">
                     {socials.map((social) => (
-                        <Link
+                        <a
                             key={social.label}
                             href={social.href}
                             target="_blank"
@@ -113,7 +113,7 @@ function Navbar() {
                             className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-gray-400 transition hover:border-blue-500 hover:text-blue-400"
                         >
                             <SocialIcon iconName={social.icon} size={18} />
-                        </Link>
+                        </a>
                     ))}
                 </div>
 
@@ -130,17 +130,17 @@ function Navbar() {
 
             {/* Mobile navigation */}
             {isOpen && (
-                <div className="border-t border-white/10 px-6 pb-5 pt-3 lg:hidden">
+                <div className="border-t border-white/10 px-4 pb-5 pt-3 sm:px-6 lg:hidden">
                     <div className="flex flex-col">
                         {navLinks.map((link) => (
-                            <Link
+                            <a
                                 key={link.name}
                                 href={link.href}
                                 onClick={() => setIsOpen(false)}
                                 className="rounded-lg px-3 py-3 font-medium text-gray-200 transition hover:bg-white/5 hover:text-white"
                             >
                                 {link.name}
-                            </Link>
+                            </a>
                         ))}
                     </div>
 

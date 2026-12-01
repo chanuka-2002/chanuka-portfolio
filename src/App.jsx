@@ -65,10 +65,10 @@ function App() {
       <button
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`fixed bottom-8 right-8 z-50 p-3 rounded-full
+                    className={`fixed bottom-4 right-4 z-50 rounded-full p-3
                     bg-cyan-500 text-black shadow-lg
                     hover:bg-cyan-400 transition-all duration-300
-                    ${showTopButton ? "opacity-100 visible" : "opacity-0 invisible"}`}
+                    sm:bottom-8 sm:right-8 ${showTopButton ? "opacity-100 visible" : "opacity-0 invisible"}`}
       >
         <ArrowUp size={22} />
       </button>

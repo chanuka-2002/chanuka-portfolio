@@ -38,7 +38,7 @@ const projects = [
 
 function Projects() {
     return (
-        <section id="projects" className="py-28 px-6 bg-[#0d1320]">
+        <section id="projects" className="bg-[#0d1320] px-4 py-20 sm:px-6 sm:py-28">
             <div className="max-w-7xl mx-auto">
 
                 <motion.div
@@ -69,7 +69,7 @@ function Projects() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="flex flex-col bg-[#111a29] border border-gray-800 rounded-2xl p-7 hover:border-blue-500/50 transition"
+                            className="flex flex-col rounded-2xl border border-gray-800 bg-[#111a29] p-5 transition hover:border-blue-500/50 sm:p-7"
                         >
                             <p className="text-blue-400 text-sm mb-3">
                                 {project.category}
@@ -94,12 +94,12 @@ function Projects() {
                                 ))}
                             </div>
 
-                            <div className="flex items-center justify-between border-t border-gray-800 pt-5">
+                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-800 pt-5">
                                 <span className="text-gray-500 text-sm">
                                     {project.status}
                                 </span>
 
-                                <div className="flex items-center gap-4">
+                                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                                     <Link
                                         to={`/projects#${project.id}`}
                                         className="flex items-center gap-2 text-white hover:text-blue-400 transition text-sm"

@@ -37,7 +37,7 @@ const contacts = [
 
 function Contact() {
     return (
-        <section id="contact" className="py-24 px-6 bg-[#090d16]">
+        <section id="contact" className="bg-[#090d16] px-4 py-20 sm:px-6 sm:py-24">
             <div className="max-w-5xl mx-auto">
 
                 <motion.div
@@ -74,9 +74,9 @@ function Contact() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ duration: 0.4, delay: index * 0.1 }}
-                                    className="group flex items-center justify-between p-5 rounded-xl border border-gray-800 bg-[#111827] hover:border-cyan-400/50 transition-all duration-300"
+                                    className="group flex items-center justify-between gap-3 rounded-xl border border-gray-800 bg-[#111827] p-4 transition-all duration-300 hover:border-cyan-400/50 sm:p-5"
                                 >
-                                    <div className="flex items-center gap-4">
+                                    <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                                         <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/5 text-cyan-400 group-hover:bg-cyan-400/10 transition">
                                             <Icon size={22} />
                                         </div>

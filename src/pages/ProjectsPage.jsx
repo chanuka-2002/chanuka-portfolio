@@ -42,7 +42,7 @@ const projects = [
 
 function ProjectsPage() {
     return (
-        <main className="min-h-screen bg-[#090d16] text-white px-6 pt-32 pb-24">
+        <main className="min-h-screen bg-[#090d16] px-4 pb-20 pt-28 text-white sm:px-6 sm:pt-32 sm:pb-24">
             <div className="max-w-6xl mx-auto">
                 <div>
                     <Link

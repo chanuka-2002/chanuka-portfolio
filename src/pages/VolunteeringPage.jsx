@@ -26,7 +26,7 @@ const activities = [
 
 function VolunteeringPage() {
     return (
-        <main className="min-h-screen bg-[#090d16] px-6 pt-32 pb-24 text-white">
+        <main className="min-h-screen bg-[#090d16] px-4 pb-20 pt-28 text-white sm:px-6 sm:pt-32 sm:pb-24">
             <div className="mx-auto max-w-5xl">
 
                 <Link
