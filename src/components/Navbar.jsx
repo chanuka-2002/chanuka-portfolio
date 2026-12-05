@@ -2,6 +2,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { siGithub } from "simple-icons";
 import { Link } from "react-router-dom";
+import logo from "../assets/Logo.png";
 
 // LinkedIn SVG path (not available in simple-icons v16+)
 const siLinkedinPath =
@@ -51,7 +52,7 @@ function Logo() {
     return (
         <Link to="/#home" className="flex items-center gap-3">
             <img
-                src="/src/assets/portfolio.png"
+                src={logo}
                 alt="Chanuka Bandara"
                 className="h-10 w-10 rounded-full object-cover"
                 style={{

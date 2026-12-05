@@ -1,24 +1,81 @@
 
 import { motion } from "framer-motion";
+import { Code2, Database, Globe2, Server } from "lucide-react";
+import {
+    siCss,
+    siDocker,
+    siDotnet,
+    siGit,
+    siGithub,
+    siHtml5,
+    siJavascript,
+    siMysql,
+    siPostgresql,
+    siPostman,
+    siReact,
+    siSharp,
+    siSpring,
+    siTailwindcss
+} from "simple-icons";
 
 const skillGroups = [
     {
         title: "Frontend Development",
-        skills: ["HTML", "CSS", "JavaScript", "React.js", "Tailwind CSS"]
+        skills: [
+            ["HTML", siHtml5],
+            ["CSS", siCss],
+            ["JavaScript", siJavascript],
+            ["React.js", siReact],
+            ["Tailwind CSS", siTailwindcss]
+        ]
     },
     {
         title: "Backend Development",
-        skills: ["Java", "Spring Boot", "C#", ".NET", "REST APIs"]
+        skills: [
+            ["Java", Code2],
+            ["Spring Boot", siSpring],
+            ["C#", siSharp],
+            [".NET", siDotnet],
+            ["REST APIs", Globe2]
+        ]
     },
     {
         title: "Databases",
-        skills: ["PostgreSQL", "SQL Server", "MySQL"]
+        skills: [
+            ["PostgreSQL", siPostgresql],
+            ["SQL Server", Server],
+            ["MySQL", siMysql]
+        ]
     },
     {
         title: "Tools & Technologies",
-        skills: ["Git", "GitHub", "Docker", "Postman", "VS Code"]
+        skills: [
+            ["Git", siGit],
+            ["GitHub", siGithub],
+            ["Docker", siDocker],
+            ["Postman", siPostman],
+            ["VS Code", Code2]
+        ]
     }
 ];
+
+function SkillIcon({ icon }) {
+    if (icon.path) {
+        return (
+            <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="w-4 h-4 shrink-0"
+                fill="currentColor"
+            >
+                <path d={icon.path} />
+            </svg>
+        );
+    }
+
+    const Icon = icon;
+    return <Icon aria-hidden="true" className="w-4 h-4 shrink-0" />;
+}
 
 function Skills() {
     return (
@@ -60,11 +117,12 @@ function Skills() {
                             </h3>
 
                             <div className="flex flex-wrap gap-3">
-                                {group.skills.map((skill) => (
+                                {group.skills.map(([skill, icon]) => (
                                     <span
                                         key={skill}
-                                        className="px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 text-sm hover:bg-blue-500/20 transition"
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 text-sm hover:bg-blue-500/20 transition"
                                     >
+                                        <SkillIcon icon={icon} />
                                         {skill}
                                     </span>
                                 ))}

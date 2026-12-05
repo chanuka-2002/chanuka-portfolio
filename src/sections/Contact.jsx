@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import {
     Mail,
     ArrowUpRight,
-    BookOpen,
+    BriefcaseBusiness,
 } from "lucide-react";
 
 import { GithubIcon, LinkedinIcon } from "../components/SocialIcons";
@@ -28,10 +28,10 @@ const contacts = [
         href: "https://www.linkedin.com/in/chanuka-bandara-705465308",
     },
     {
-        name: "Medium",
-        description: "Read my articles and stories",
-        icon: BookOpen,
-        href: "YOUR_MEDIUM_PROFILE_URL",
+        name: "Portfolio",
+        description: "Return to the top of this portfolio",
+        icon: BriefcaseBusiness,
+        href: "/#home",
     },
 ];
 
@@ -68,8 +68,8 @@ function Contact() {
                                 <motion.a
                                     key={contact.name}
                                     href={contact.href}
-                                    target={contact.name === "Email" ? undefined : "_blank"}
-                                    rel={contact.name === "Email" ? undefined : "noreferrer"}
+                                    target={contact.name === "Email" || contact.name === "Portfolio" ? undefined : "_blank"}
+                                    rel={contact.name === "Email" || contact.name === "Portfolio" ? undefined : "noreferrer"}
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
