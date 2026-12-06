@@ -1,8 +1,9 @@
-import { Menu, X } from "lucide-react";
+import { ChevronDown, ExternalLink, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { siGithub } from "simple-icons";
 import { Link } from "react-router-dom";
-import logo from "../assets/Logo.png";
+import ChanukaLogo from "../assets/ChanukaLogo.svg";
+import { useTheme } from "../context/ThemeContext.jsx";
 
 // LinkedIn SVG path (not available in simple-icons v16+)
 const siLinkedinPath =
@@ -19,6 +20,17 @@ const navLinks = [
     { name: "Beyond Technology", href: "/#beyond" },
     { name: "Contact", href: "/#contact" },
 ];
+
+const alwaysVisibleLinks = navLinks.filter(({ name }) =>
+    ["Home", "About", "Projects"].includes(name),
+);
+const firstExpandableLinks = navLinks.filter(({ name }) =>
+    ["Education", "Skills"].includes(name),
+);
+const secondExpandableLinks = navLinks.filter(({ name }) =>
+    ["Achievements", "Certifications", "Beyond Technology"].includes(name),
+);
+const contactLink = navLinks.find(({ name }) => name === "Contact");
 
 const socials = [
     {
@@ -54,13 +66,9 @@ function Logo() {
     return (
         <Link to="/#home" className="flex items-center gap-3">
             <img
-                src={logo}
+                src={ChanukaLogo}
                 alt="Chanuka Bandara"
-                className="h-10 w-10 rounded-full object-cover"
-                style={{
-                    objectPosition: "center 1%",
-                    transform: "scale(1.2)",
-                }}
+                className="h-10 w-10 object-contain"
             />
             <span className="text-base font-bold text-white sm:text-lg">
                 Chanuka <span className="text-blue-400">Bandara</span>
@@ -72,6 +80,32 @@ function Logo() {
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [isMoreHovered, setIsMoreHovered] = useState(false);
+    const [isMorePinned, setIsMorePinned] = useState(false);
+    const expanded = isMoreHovered || isMorePinned;
+    const { theme, toggleTheme } = useTheme();
+
+    const themeToggle = (
+        <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-pressed={theme === "light"}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-blue-400 transition hover:border-blue-500 hover:bg-white/5 hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+        >
+            <Sun
+                size={17}
+                aria-hidden="true"
+                className={`absolute transition-all duration-300 ${theme === "dark" ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"}`}
+            />
+            <Moon
+                size={17}
+                aria-hidden="true"
+                className={`absolute transition-all duration-300 ${theme === "light" ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-0 opacity-0"}`}
+            />
+        </button>
+    );
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 10);
@@ -82,17 +116,24 @@ function Navbar() {
 
     return (
         <nav
-            className={`fixed top-0 left-0 z-50 w-full translate-y-[2px] border-b backdrop-blur-xl transition-all duration-300 ${scrolled
-                ? "border-white/10 bg-[#090d16] shadow-lg shadow-black/20"
-                : "border-white/5 bg-[#090d16]/90"
-                }`}
+            onMouseLeave={() => {
+                setIsMoreHovered(false);
+                setIsMorePinned(false);
+            }}
+            className={`fixed top-0 left-0 z-50 w-full translate-y-[2px] border-b backdrop-blur-xl transition-all duration-300 ${
+                scrolled
+                    ? "border-white/10 bg-[#090d16] shadow-lg shadow-black/20"
+                    : "border-white/5 bg-[#090d16]/90"
+            }`}
         >
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+            <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 py-3 sm:px-10 xl:px-12 2xl:px-16">
                 <Logo />
 
-                {/* Desktop navigation */}
-                <div className="hidden items-center gap-1 lg:flex">
-                    {navLinks.map((link) => (
+                {/* Desktop navigation stays inline; the More control reveals the remaining links. */}
+                <div
+                    className="hidden min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden 2xl:flex"
+                >
+                    {alwaysVisibleLinks.slice(0, 2).map((link) => (
                         <a
                             key={link.name}
                             href={link.href}
@@ -102,10 +143,90 @@ function Navbar() {
                             <span className="absolute bottom-0 left-3 right-3 h-0.5 scale-x-0 rounded bg-blue-400 transition-transform duration-300 group-hover:scale-x-100" />
                         </a>
                     ))}
+                    <div
+                        id="more-navigation-links"
+                        aria-hidden={!expanded}
+                        className={`flex min-w-0 items-center gap-1 overflow-hidden transition-[max-width,opacity,transform] duration-300 ease-out motion-reduce:transition-none ${expanded ? "max-w-[10rem] translate-x-0 opacity-100" : "pointer-events-none max-w-0 -translate-x-2 opacity-0"}`}
+                    >
+                        {firstExpandableLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.href}
+                                tabIndex={expanded ? 0 : -1}
+                                className="group relative shrink-0 px-3 py-2 text-sm font-medium text-gray-200 transition-colors hover:text-white"
+                            >
+                                {link.name}
+                                <span className="absolute bottom-0 left-3 right-3 h-0.5 scale-x-0 rounded bg-blue-400 transition-transform duration-300 group-hover:scale-x-100" />
+                            </a>
+                        ))}
+                    </div>
+                    {alwaysVisibleLinks.slice(2).map((link) => (
+                        <a
+                            key={link.name}
+                            href={link.href}
+                            className="group relative shrink-0 px-3 py-2 text-sm font-medium text-gray-200 transition-colors hover:text-white"
+                        >
+                            {link.name}
+                            <span className="absolute bottom-0 left-3 right-3 h-0.5 scale-x-0 rounded bg-blue-400 transition-transform duration-300 group-hover:scale-x-100" />
+                        </a>
+                    ))}
+                    <div
+                        aria-hidden={!expanded}
+                        className={`flex min-w-0 items-center gap-1 overflow-hidden transition-[max-width,opacity,transform] duration-300 ease-out motion-reduce:transition-none ${expanded ? "max-w-[36rem] translate-x-0 opacity-100" : "pointer-events-none max-w-0 -translate-x-2 opacity-0"}`}
+                    >
+                        {secondExpandableLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.href}
+                                tabIndex={expanded ? 0 : -1}
+                                className="group relative shrink-0 px-3 py-2 text-sm font-medium text-gray-200 transition-colors hover:text-white"
+                            >
+                                {link.name}
+                                <span className="absolute bottom-0 left-3 right-3 h-0.5 scale-x-0 rounded bg-blue-400 transition-transform duration-300 group-hover:scale-x-100" />
+                            </a>
+                        ))}
+                    </div>
+                    <div
+                        aria-hidden={expanded}
+                        className={`min-w-0 overflow-hidden transition-[max-width,opacity,transform] duration-300 ease-out motion-reduce:transition-none ${expanded ? "pointer-events-none max-w-0 translate-x-2 opacity-0" : "max-w-[5.25rem] translate-x-0 opacity-100"}`}
+                    >
+                        <button
+                            type="button"
+                            aria-expanded={expanded}
+                            aria-controls="more-navigation-links"
+                            tabIndex={expanded ? -1 : 0}
+                            onMouseEnter={() => setIsMoreHovered(true)}
+                            onFocus={() => setIsMoreHovered(true)}
+                            onClick={() => setIsMorePinned((pinned) => !pinned)}
+                            onKeyDown={(event) => {
+                                if (event.key === "Escape") {
+                                    setIsMoreHovered(false);
+                                    setIsMorePinned(false);
+                                    event.currentTarget.blur();
+                                }
+                            }}
+                            className="group relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-3 py-2 text-sm font-medium text-gray-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:text-white"
+                        >
+                            More
+                            <ChevronDown
+                                size={14}
+                                aria-hidden="true"
+                                className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+                            />
+                            <span className="absolute bottom-0 left-3 right-3 h-0.5 scale-x-0 rounded bg-blue-400 transition-transform duration-300 group-hover:scale-x-100" />
+                        </button>
+                    </div>
+                    <a
+                        href={contactLink.href}
+                        className="group relative shrink-0 px-3 py-2 text-sm font-medium text-gray-200 transition-colors hover:text-white"
+                    >
+                        {contactLink.name}
+                        <span className="absolute bottom-0 left-3 right-3 h-0.5 scale-x-0 rounded bg-blue-400 transition-transform duration-300 group-hover:scale-x-100" />
+                    </a>
                 </div>
 
-                {/* Social links */}
-                <div className="hidden items-center gap-2 lg:flex">
+                {/* Social links and CV: always visible */}
+                <div className="hidden shrink-0 items-center gap-2 2xl:flex">
                     {socials.map((social) => (
                         <a
                             key={social.label}
@@ -118,11 +239,22 @@ function Navbar() {
                             <SocialIcon iconName={social.icon} size={18} />
                         </a>
                     ))}
+
+                    <a
+                        href="/Chanuka_Bandara_CV.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex h-9 items-center gap-2 whitespace-nowrap rounded-lg border border-blue-500/50 bg-blue-500/10 px-3 text-sm font-medium text-blue-400 transition hover:bg-blue-500 hover:text-white"
+                    >
+                        <ExternalLink size={16} />
+                        Resume
+                    </a>
+                    {themeToggle}
                 </div>
 
                 {/* Mobile menu button */}
                 <button
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white lg:hidden"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white 2xl:hidden"
                     onClick={() => setIsOpen(!isOpen)}
                     aria-label="Toggle navigation"
                     aria-expanded={isOpen}
@@ -133,7 +265,7 @@ function Navbar() {
 
             {/* Mobile navigation */}
             {isOpen && (
-                <div className="border-t border-white/10 px-4 pb-5 pt-3 sm:px-6 lg:hidden">
+                <div className="border-t border-white/10 px-4 pb-5 pt-3 sm:px-6 2xl:hidden">
                     <div className="flex flex-col">
                         {navLinks.map((link) => (
                             <a
@@ -147,7 +279,7 @@ function Navbar() {
                         ))}
                     </div>
 
-                    <div className="mt-3 flex gap-3 border-t border-white/10 pt-4">
+                    <div className="mt-3 flex flex-wrap gap-3 border-t border-white/10 pt-4">
                         {socials.map((social) => (
                             <a
                                 key={social.label}
@@ -161,6 +293,16 @@ function Navbar() {
                                 {social.label}
                             </a>
                         ))}
+                        <a
+                            href="/Chanuka_Bandara_CV.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 rounded-lg border border-blue-500/50 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-400 transition hover:bg-blue-500 hover:text-white"
+                        >
+                            <ExternalLink size={16} />
+                            Resume
+                        </a>
+                        {themeToggle}
                     </div>
                 </div>
             )}

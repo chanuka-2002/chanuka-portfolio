@@ -47,6 +47,17 @@ const activities = [
         images: [skillSprintWeb3CeylonImage, skillSprintRtrImage, skillSprintOcImage],
     },
     {
+        id: "university-football-team",
+        title: "University of Moratuwa Football Team",
+        organization: "University of Moratuwa",
+        role: "University Football Player",
+        category: "Sports & Athletics",
+        description:
+            "Representing the University of Moratuwa in football since 2024, demonstrating teamwork, discipline, resilience, sportsmanship, and commitment while balancing academic and sporting responsibilities.",
+        year: "2024 – Present",
+        images: [footballNameCardImage, uomFootballImage],
+    },
+    {
         id: "slrmun-2025",
         title: "SLRMUN 2025",
         organization: "Rotaract Club of University of Moratuwa",
@@ -57,17 +68,6 @@ const activities = [
             "Received a Letter of Appreciation for valuable contributions during the Rotary International year 2024–2025.",
         year: "2025",
         images: [slrmunImage],
-    },
-    {
-        id: "university-football-team",
-        title: "University of Moratuwa Football Team",
-        organization: "University of Moratuwa",
-        role: "University Football Player",
-        category: "Sports & Athletics",
-        description:
-            "Representing the University of Moratuwa in football since 2024, demonstrating teamwork, discipline, resilience, sportsmanship, and commitment while balancing academic and sporting responsibilities.",
-        year: "2024 – Present",
-        images: [footballNameCardImage, uomFootballImage],
     },
 ];
 
