@@ -1,85 +1,106 @@
-
 import { motion } from "framer-motion";
-import { GraduationCap, BookOpen } from "lucide-react";
+import uomLogo from "./Education/Images/uom.png";
+import esoftLogo from "./Education/Images/ESOFT.jpg";
 
 const education = [
     {
         institution: "University of Moratuwa",
         qualification: "BSc (Hons) in Information Technology",
-        period: "2024 – 2028",
-        description:
-            "Undergraduate student at the Faculty of Information Technology, developing knowledge in software engineering, programming, and modern computing technologies.",
-        icon: GraduationCap
+        faculty: "Faculty of Information Technology",
+        period: "2024 – 2028 (Expected)",
+        status: "Currently Pursuing",
+        logo: uomLogo,
+        ongoing: true,
     },
     {
-        institution: "Esoft Metro Campus – Kandy",
+        institution: "ESOFT Metro Campus – Kandy",
         qualification: "Diploma in ICT",
         period: "2019",
-        description:
-            "Completed a Diploma in Information and Communication Technology.",
-        icon: BookOpen
-    }
+        status: "Completed",
+        logo: esoftLogo,
+        ongoing: false,
+    },
 ];
 
 function Education() {
     return (
-        <section id="education" className="py-28 px-6 bg-[#0d1320]">
-            <div className="max-w-7xl mx-auto">
-
+        <section id="education" className="bg-[#0d1320] px-4 py-20 sm:px-6 sm:py-28">
+            <div className="mx-auto max-w-7xl">
+                {/* Section heading */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
+                    className="mb-12 text-left"
                 >
-                    <p className="text-blue-400 uppercase tracking-widest text-sm font-medium mb-3">
+                    <p className="mb-3 text-sm font-medium uppercase tracking-widest text-blue-400">
                         Academic Background
                     </p>
 
-                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-12">
+                    <h2 className="text-4xl font-bold leading-tight text-white md:text-5xl">
                         Education<span className="text-blue-500">.</span>
                     </h2>
                 </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-6">
-                    {education.map((item, index) => {
-                        const Icon = item.icon;
+                {/* Cards */}
+                <div className="grid items-stretch gap-6 md:grid-cols-2">
+                    {education.map((item, index) => (
+                        <motion.div
+                            key={item.institution}
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: index * 0.15 }}
+                            className="flex h-full flex-col gap-5 rounded-2xl border border-gray-800 bg-[#111a29] p-6 text-left transition-colors hover:border-blue-500/50 hover:bg-white/[0.02] sm:flex-row sm:items-start sm:gap-6 md:p-8"
+                        >
+                            {/* Logo */}
+                            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-white p-3 sm:h-24 sm:w-24">
+                                <img
+                                    src={item.logo}
+                                    alt={`${item.institution} logo`}
+                                    className="h-full w-full object-contain"
+                                    loading="lazy"
+                                />
+                            </div>
 
-                        return (
-                            <motion.div
-                                key={item.institution}
-                                initial={{ opacity: 0, y: 25 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.15 }}
-                                className="bg-[#111a29] border border-gray-800 rounded-2xl p-8 hover:border-blue-500/50 transition"
-                            >
-                                <div className="flex items-start justify-between gap-4 mb-6">
-                                    <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
-                                        <Icon size={25} />
-                                    </div>
-
-                                    <span className="text-blue-400 text-sm">
-                                        {item.period}
-                                    </span>
-                                </div>
-
-                                <h3 className="text-xl font-bold text-white mb-3">
-                                    {item.qualification}
+                            {/* Details */}
+                            <div className="flex min-w-0 flex-1 flex-col self-stretch">
+                                <h3 className="mb-2 text-xl font-bold leading-snug text-white md:text-2xl">
+                                    {item.institution}
                                 </h3>
 
-                                <p className="text-blue-300 mb-4">
-                                    {item.institution}
+                                <p className="mb-1 font-medium leading-snug text-blue-300">
+                                    {item.qualification}
                                 </p>
 
-                                <p className="text-gray-400 leading-relaxed">
-                                    {item.description}
+                                {item.faculty && (
+                                    <p className="text-sm leading-relaxed text-gray-400">
+                                        {item.faculty}
+                                    </p>
+                                )}
+
+                                <p className="mt-2 text-sm leading-relaxed text-gray-400">
+                                    {item.period}
                                 </p>
-                            </motion.div>
-                        );
-                    })}
+
+                                {/* Status pinned to the bottom so both cards line up */}
+                                <div className="mt-auto pt-5">
+                                    <span
+                                        className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${
+                                            item.ongoing
+                                                ? "bg-blue-500/10 text-blue-400"
+                                                : "bg-emerald-500/10 text-emerald-400"
+                                        }`}
+                                    >
+                                        <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                                        {item.status}
+                                    </span>
+                                </div>
+                            </div>
+                        </motion.div>
+                    ))}
                 </div>
-
             </div>
         </section>
     );

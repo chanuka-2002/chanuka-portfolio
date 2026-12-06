@@ -22,6 +22,55 @@ const activities = [
             "Best Joint Project with a non-Leo organization – Leo District 306 A2, 15 June 2025.",
         ],
     },
+    {
+        id: "skillsprint-phase-2",
+        number: "02",
+        name: "SkillSprint Phase 2 – Web3Ceylon × RotaractMora",
+        category: "Web3Ceylon × RotaractMora",
+        role: "Project Co-Chairperson",
+        description:
+            "SkillSprint Phase 2 was organized by the Rotaract Club of University of Moratuwa in collaboration with Web3Ceylon.",
+        contributions: [
+            "Co-led the planning, coordination, and execution of SkillSprint Phase 2.",
+            "Demonstrated leadership, professionalism, and teamwork throughout the project.",
+            "Contributed to community development through collaborative learning and engagement.",
+        ],
+        achievements: [
+            "Received a Letter of Appreciation for outstanding contributions as Project Co-Chairperson during the Rotary International year 2025–2026.",
+        ],
+    },
+    {
+        id: "slrmun-2025",
+        number: "03",
+        name: "SLRMUN 2025",
+        category: "Model United Nations",
+        role: "Organizing Committee Member",
+        description:
+            "Contributed to the successful execution of SLRMUN 2025 through teamwork, coordination, professionalism, and dedication.",
+        contributions: [
+            "Supported the planning and execution of SLRMUN 2025.",
+            "Contributed through teamwork, coordination, professionalism, and dedication.",
+        ],
+        achievements: [
+            "Received a Letter of Appreciation for valuable contributions during the Rotary International year 2024–2025.",
+        ],
+    },
+    {
+        id: "university-football-team",
+        number: "04",
+        name: "University of Moratuwa Football Team",
+        category: "Sports & Athletics",
+        role: "University Football Player",
+        duration: "2024 – Present",
+        description:
+            "Representing the University of Moratuwa in football since 2024, demonstrating teamwork, discipline, resilience, sportsmanship, and commitment while balancing academic and sporting responsibilities.",
+        contributions: [
+            "Represented the University of Moratuwa in football since 2024.",
+            "Balanced academic responsibilities with ongoing sporting commitments.",
+            "Demonstrated teamwork, discipline, resilience, sportsmanship, and commitment.",
+        ],
+        achievements: [],
+    },
 ];
 
 function VolunteeringPage() {
@@ -81,6 +130,11 @@ function VolunteeringPage() {
                                     <p className="text-gray-400">
                                         Role: <span className="text-white">{activity.role}</span>
                                     </p>
+                                    {activity.duration && (
+                                        <p className="mt-2 text-gray-400">
+                                            Duration: <span className="text-white">{activity.duration}</span>
+                                        </p>
+                                    )}
                                 </div>
 
                                 <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5">
