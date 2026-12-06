@@ -31,7 +31,7 @@ const contacts = [
         name: "Portfolio",
         description: "Return to the top of this portfolio",
         icon: BriefcaseBusiness,
-        href: "/#home",
+        href: "https://chanukabandara-dev.vercel.app/",
     },
 ];
 
